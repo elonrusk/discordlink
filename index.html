@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Rejoins le serveur Discord</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --blue-dark:  #1a6cde;
+      --blue-mid:   #2d8ef5;
+      --blue-light: #5db8ff;
+      --white:      #ffffff;
+      --text-dark:  #0d1c3a;
+      --text-mid:   #3a5580;
+      --text-muted: #7fa3c8;
+      --card-shadow: 0 8px 32px rgba(26,108,222,0.11);
+    }
+ 
+    html, body { min-height: 100%; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+ 
+    .page {
+      min-height: 100svh;
+      background: linear-gradient(165deg, #c2e0ff 0%, #d9eeff 28%, #edf6ff 60%, #f5fbff 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 52px 20px 64px;
+      position: relative;
+      overflow: hidden;
+
+ 
+    /* Decorative blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .blob-1 {
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(45,142,245,0.18) 0%, transparent 68%);
+      top: -160px; right: -120px;
+    }
+    .blob-2 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(26,108,222,0.12) 0%, transparent 70%);
+      bottom: -60px; left: -80px;
+    }
+ 
+    /* App badge */
+    .app-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--white);
+      border-radius: 18px;
+      padding: 8px 16px 8px 8px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 36px;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.45s ease both;
+    }
+    .app-icon {
+      width: 42px; height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #1a6cde 0%, #2d8ef5 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .app-name {
+      font-size: 13px; font-weight: 700;
+      color: var(--text-dark); letter-spacing: -0.01em;
+    }
+    .app-name span {
+      display: block; font-size: 11px;
+      font-weight: 500; color: var(--text-muted); margin-top: 2px;
+    }
+ 
+    /* Headline */
+    .headline {
+      text-align: center; margin-bottom: 10px;
+      position: relative; z-index: 1;
+      animation: fadeUp 0.45s 0.07s ease both;
+    }
+    .headline h1 {
+      font-size: clamp(26px, 7.5vw, 36px);
+      font-weight: 800; color: var(--text-dark);
+      line-height: 1.15; letter-spacing: -0.03em;
+    }
+    .headline h1 .blue { color: var(--blue-dark); }
+ 
+    .subtitle {
+      font-size: 15px; font-weight: 500;
+      color: var(--text-mid); text-align: center;
+      line-height: 1.6; max-width: 300px;
+      margin: 0 auto 32px;
+      position: relative; z-index: 1;
+      animation: fadeUp 0.45s 0.13s ease both;
+    }
+ 
+    /* ── TIKTOK VIEW ── */
+    #tiktok-view {
+      width: 100%; max-width: 390px;
+      position: relative; z-index: 1;
+    }
+ 
+    .pointer-row {
+      display: flex; align-items: center;
+      justify-content: flex-end; gap: 8px;
+      margin-bottom: 10px; padding-right: 6px;
+      animation: fadeUp 0.45s 0.18s ease both;
+    }
+    .pointer-label {
+      font-size: 11px; font-weight: 700;
+      color: var(--blue-dark); letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .dashes {
+      width: 36px; height: 2px;
+      background: repeating-linear-gradient(90deg, var(--blue-mid) 0, var(--blue-mid) 5px, transparent 5px, transparent 9px);
+    }
+    .arr {
+      color: var(--blue-dark); font-size: 16px; font-weight: 700;
+      display: inline-block;
+      animation: nudge 1.5s 1s ease-in-out infinite;
+    }
+    @keyframes nudge {
+      0%,100% { transform: translateX(0); }
+      40%     { transform: translateX(5px); }
+    }
+ 
+    /* Card */
+    .card {
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: var(--card-shadow);
+      padding: 22px 20px;
+      width: 100%;
+      animation: fadeUp 0.45s 0.22s ease both;
+    }
+    .card-label {
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.09em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 16px;
+    }
+ 
+    .step {
+      display: flex; align-items: flex-start;
+      gap: 13px; padding: 13px 0;
+    }
+    .step + .step { border-top: 1px solid #edf3fb; }
+ 
+    .step-num {
+      flex-shrink: 0; width: 36px; height: 36px;
+      border-radius: 11px; display: flex;
+      align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px;
+    }
+    .n1 { background: #ddeeff; color: #1a6cde; }
+    .n2 { background: #d5f0e5; color: #18795a; }
+    .n3 { background: #e3e5fd; color: #3b41c5; }
+ 
+    .step-body strong {
+      display: block; font-size: 14px; font-weight: 700;
+      color: var(--text-dark); margin-bottom: 3px; letter-spacing: -0.01em;
+    }
+    .step-body p {
+      font-size: 13px; font-weight: 400;
+      color: var(--text-mid); line-height: 1.5;
+    }
+    .step-body p b { font-weight: 600; color: var(--text-dark); }
+ 
+    .info-row {
+      display: flex; align-items: flex-start; gap: 9px;
+      background: rgba(26,108,222,0.06);
+      border-radius: 14px; padding: 12px 14px;
+      margin-top: 12px;
+      animation: fadeUp 0.45s 0.3s ease both;
+    }
+    .info-row p {
+      font-size: 12px; font-weight: 500;
+      color: var(--text-mid); line-height: 1.55;
+    }
+ 
+    /* ── BROWSER VIEW ── */
+    #browser-view {
+      width: 100%; max-width: 390px;
+      display: none; position: relative; z-index: 1;
+    }
+ 
+    .d-card {
+      background: var(--white);
+      border-radius: 28px;
+      box-shadow: var(--card-shadow);
+      padding: 36px 24px;
+      text-align: center;
+      animation: fadeUp 0.45s 0.2s ease both;
+    }
+ 
+    .d-icon {
+      width: 72px; height: 72px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #4a58f5 0%, #6875f5 100%);
+      display: flex; align-items: center;
+      justify-content: center; margin: 0 auto 22px;
+      box-shadow: 0 10px 28px rgba(88,101,242,0.32);
+    }
+ 
+    .d-card h2 {
+      font-size: 24px; font-weight: 800;
+      color: var(--text-dark); letter-spacing: -0.03em; margin-bottom: 8px;
+    }
+    .d-card .desc {
+      font-size: 14px; font-weight: 500;
+      color: var(--text-mid); line-height: 1.6; margin-bottom: 28px;
+    }
+ 
+    .btn-discord {
+      display: flex; align-items: center;
+      justify-content: center; gap: 10px;
+      width: 100%; padding: 17px;
+      background: linear-gradient(135deg, #4a58f5, #5865f2);
+      color: #fff; text-decoration: none;
+      border-radius: 16px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700; font-size: 16px;
+      letter-spacing: -0.01em;
+      box-shadow: 0 8px 24px rgba(88,101,242,0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-discord:active {
+      transform: scale(0.97);
+      box-shadow: 0 4px 14px rgba(88,101,242,0.28);
+    }
+ 
+    .members {
+      display: flex; align-items: center;
+      justify-content: center; gap: 7px;
+      margin-top: 16px; font-size: 13px;
+      font-weight: 500; color: var(--text-muted);
+    }
+    .dot-green {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #23a55a;
+      box-shadow: 0 0 6px rgba(35,165,90,0.5);
+    }
+ 
+    /* Footer */
+    .footer {
+      margin-top: 28px; font-size: 12px; font-weight: 500;
+      color: var(--text-muted); text-align: center;
+      position: relative; z-index: 1;
+      animation: fadeUp 0.45s 0.45s ease both;
+    }
+ 
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+ 
+  <!-- Badge -->
+  <div class="app-badge">
+    <div class="app-icon">
+      <svg width="24" height="18" viewBox="0 0 71 55" fill="none">
+        <path d="M60.105 4.898A58.55 58.55 0 0 0 45.803.915a.22.22 0 0 0-.233.11 40.784 40.784 0 0 0-1.803 3.705c-5.456-.817-10.886-.817-16.231 0a37.45 37.45 0 0 0-1.832-3.705.229.229 0 0 0-.233-.11 58.418 58.418 0 0 0-14.302 3.983.208.208 0 0 0-.095.082C1.578 18.73-.944 32.144.293 45.39a.244.244 0 0 0 .093.166c6.013 4.415 11.843 7.094 17.563 8.872a.23.23 0 0 0 .249-.082 42.08 42.08 0 0 0 3.627-5.9.225.225 0 0 0-.123-.312 38.772 38.772 0 0 1-5.539-2.64.228.228 0 0 1-.022-.378c.372-.279.744-.569 1.1-.862a.22.22 0 0 1 .23-.031c11.62 5.305 24.198 5.305 35.68 0a.219.219 0 0 1 .233.028c.356.293.728.586 1.103.865a.228.228 0 0 1-.02.378 36.384 36.384 0 0 1-5.54 2.637.226.226 0 0 0-.121.315 47.25 47.25 0 0 0 3.624 5.897.226.226 0 0 0 .249.084c5.742-1.778 11.572-4.457 17.585-8.872a.228.228 0 0 0 .092-.163c1.48-15.315-2.48-28.618-10.497-40.412a.18.18 0 0 0-.093-.084ZM23.725 37.325c-3.497 0-6.381-3.211-6.381-7.156 0-3.944 2.826-7.156 6.381-7.156 3.583 0 6.44 3.24 6.381 7.156 0 3.945-2.826 7.156-6.381 7.156Zm23.593 0c-3.498 0-6.382-3.211-6.382-7.156 0-3.944 2.827-7.156 6.382-7.156 3.583 0 6.439 3.24 6.38 7.156 0 3.945-2.826 7.156-6.38 7.156Z" fill="white"/>
+      </svg>
+    </div>
+    <div class="app-name">
+      Communauté Discord
+      <span>Accès exclusif</span>
+    </div>
+  </div>
+ 
+  <!-- Headline -->
+  <div class="headline">
+    <h1>Une petite étape<br/>avant de <span class="blue">rejoindre ✦</span></h1>
+  </div>
+  <p class="subtitle">TikTok bloque les invitations Discord — pas de panique, c'est rapide !</p>
+ 
+  <!-- ══ TIKTOK VIEW ══ -->
+  <div id="tiktok-view">
+ 
+    <div class="pointer-row">
+      <span class="pointer-label">Là-haut à droite</span>
+      <div class="dashes"></div>
+      <span class="arr">→</span>
+    </div>
+ 
+    <div class="card">
+      <div class="card-label">3 étapes rapides</div>
+ 
+      <div class="step">
+        <div class="step-num n1">1</div>
+        <div class="step-body">
+          <strong>Appuie sur ⋯ en haut à droite</strong>
+          <p>Les trois petits points dans le coin supérieur droit de ton écran.</p>
+        </div>
+      </div>
+ 
+      <div class="step">
+        <div class="step-num n2">2</div>
+        <div class="step-body">
+          <strong>Sélectionne « Ouvrir dans le navigateur »</strong>
+          <p>Ou <b>"Open in browser"</b> si ton app est en anglais.</p>
+        </div>
+      </div>
+ 
+      <div class="step">
+        <div class="step-num n3">3</div>
+        <div class="step-body">
+          <strong>Clique sur le bouton Discord 🎉</strong>
+          <p>La page se rouvrira et tu pourras rejoindre le serveur direct.</p>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="info-row">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:1px">
+        <circle cx="8" cy="8" r="7.3" stroke="#7fa3c8" stroke-width="1.2"/>
+        <path d="M8 7v4.5M8 5v.5" stroke="#7fa3c8" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <p>TikTok bloque les liens Discord depuis son navigateur intégré. Cette étape est nécessaire !</p>
+    </div>
+ 
+  </div>
+ 
+  <!-- ══ BROWSER VIEW ══ -->
+  <div id="browser-view">
+    <div class="d-card">
+      <div class="d-icon">
+        <svg width="38" height="29" viewBox="0 0 71 55" fill="none">
+          <path d="M60.105 4.898A58.55 58.55 0 0 0 45.803.915a.22.22 0 0 0-.233.11 40.784 40.784 0 0 0-1.803 3.705c-5.456-.817-10.886-.817-16.231 0a37.45 37.45 0 0 0-1.832-3.705.229.229 0 0 0-.233-.11 58.418 58.418 0 0 0-14.302 3.983.208.208 0 0 0-.095.082C1.578 18.73-.944 32.144.293 45.39a.244.244 0 0 0 .093.166c6.013 4.415 11.843 7.094 17.563 8.872a.23.23 0 0 0 .249-.082 42.08 42.08 0 0 0 3.627-5.9.225.225 0 0 0-.123-.312 38.772 38.772 0 0 1-5.539-2.64.228.228 0 0 1-.022-.378c.372-.279.744-.569 1.1-.862a.22.22 0 0 1 .23-.031c11.62 5.305 24.198 5.305 35.68 0a.219.219 0 0 1 .233.028c.356.293.728.586 1.103.865a.228.228 0 0 1-.02.378 36.384 36.384 0 0 1-5.54 2.637.226.226 0 0 0-.121.315 47.25 47.25 0 0 0 3.624 5.897.226.226 0 0 0 .249.084c5.742-1.778 11.572-4.457 17.585-8.872a.228.228 0 0 0 .092-.163c1.48-15.315-2.48-28.618-10.497-40.412a.18.18 0 0 0-.093-.084ZM23.725 37.325c-3.497 0-6.381-3.211-6.381-7.156 0-3.944 2.826-7.156 6.381-7.156 3.583 0 6.44 3.24 6.381 7.156 0 3.945-2.826 7.156-6.381 7.156Zm23.593 0c-3.498 0-6.382-3.211-6.382-7.156 0-3.944 2.827-7.156 6.382-7.156 3.583 0 6.439 3.24 6.38 7.156 0 3.945-2.826 7.156-6.38 7.156Z" fill="white"/>
+        </svg>
+      </div>
+      <h2>Rejoins le serveur !</h2>
+      <p class="desc">Tu y es presque. Clique ci-dessous<br/>pour accepter l'invitation Discord.</p>
+ 
+      <!-- ⚠️  Remplace ce lien par ton vrai lien d'invitation Discord -->
+      <a href="https://discord.gg/h5pA496SEM" class="btn-discord">
+        <svg width="20" height="16" viewBox="0 0 71 55" fill="none">
+          <path d="M60.105 4.898A58.55 58.55 0 0 0 45.803.915a.22.22 0 0 0-.233.11 40.784 40.784 0 0 0-1.803 3.705c-5.456-.817-10.886-.817-16.231 0a37.45 37.45 0 0 0-1.832-3.705.229.229 0 0 0-.233-.11 58.418 58.418 0 0 0-14.302 3.983.208.208 0 0 0-.095.082C1.578 18.73-.944 32.144.293 45.39a.244.244 0 0 0 .093.166c6.013 4.415 11.843 7.094 17.563 8.872a.23.23 0 0 0 .249-.082 42.08 42.08 0 0 0 3.627-5.9.225.225 0 0 0-.123-.312 38.772 38.772 0 0 1-5.539-2.64.228.228 0 0 1-.022-.378c.372-.279.744-.569 1.1-.862a.22.22 0 0 1 .23-.031c11.62 5.305 24.198 5.305 35.68 0a.219.219 0 0 1 .233.028c.356.293.728.586 1.103.865a.228.228 0 0 1-.02.378 36.384 36.384 0 0 1-5.54 2.637.226.226 0 0 0-.121.315 47.25 47.25 0 0 0 3.624 5.897.226.226 0 0 0 .249.084c5.742-1.778 11.572-4.457 17.585-8.872a.228.228 0 0 0 .092-.163c1.48-15.315-2.48-28.618-10.497-40.412a.18.18 0 0 0-.093-.084ZM23.725 37.325c-3.497 0-6.381-3.211-6.381-7.156 0-3.944 2.826-7.156 6.381-7.156 3.583 0 6.44 3.24 6.381 7.156 0 3.945-2.826 7.156-6.381 7.156Zm23.593 0c-3.498 0-6.382-3.211-6.382-7.156 0-3.944 2.827-7.156 6.382-7.156 3.583 0 6.439 3.24 6.38 7.156 0 3.945-2.826 7.156-6.38 7.156Z" fill="white"/>
+        </svg>
+        Rejoindre le serveur
+      </a>
+ 
+      <div class="members">
+        <div class="dot-green"></div>
+        Membres en ligne maintenant
+      </div>
+    </div>
+  </div>
+ 
+  <div class="footer">Pas de spam · Communauté bienveillante 🤝</div>
+</div>
+ 
+<script>
+  const ua = navigator.userAgent || '';
+  const isTikTok =
+    /BytedanceWebview/i.test(ua) ||
+    /musical_ly/i.test(ua)       ||
+    /TikTok/i.test(ua)           ||
+    /tt_webview/i.test(ua);
+ 
+  document.getElementById('tiktok-view').style.display  = isTikTok ? 'block' : 'none';
+  document.getElementById('browser-view').style.display = isTikTok ? 'none'  : 'block';
+</script>
+</body>
+</html>
